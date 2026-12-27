@@ -1,0 +1,45 @@
+[Unit]
+Description=Cloudreve Link storage device (no shared roots by default)
+Wants=network-online.target
+After=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+DynamicUser=yes
+User=cloudreve-agent
+StateDirectory=cloudreve-link-agent
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/cloudreve-link-agent/link-node serve
+Restart=on-failure
+RestartSec=10
+RestartPreventExitStatus=77 78
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectKernelTunables=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+# Go enumerates local interface addresses via NETLINK_ROUTE for LAN transfers.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=~@mount @reboot @swap @raw-io @privileged
+SystemCallErrorNumber=EPERM
+LimitNOFILE=512
+TasksMax=64
+MemoryMax=192M
+InaccessiblePaths=-/mnt -/media -/root -/srv -/var/log
+[Install]
+WantedBy=multi-user.target

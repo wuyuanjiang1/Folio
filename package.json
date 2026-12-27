@@ -1,0 +1,11 @@
+{
+  "name": "folio-checks",
+  "private": true,
+  "type": "module",
+  "version": "1.5.0",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "test": "node tools/test-quick-fixture.mjs && node tools/test-send-fixture.mjs",
+    "check:shared": "python3 tools/sync-design.py --check"
+  }
+}

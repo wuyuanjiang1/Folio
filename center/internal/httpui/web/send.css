@@ -1,0 +1,842 @@
+/* Folio shared send dialog. Scoped to dialog.id-send-dialog and prefixed .id-send-*. */
+.id-send-dialog,
+.id-send-dialog * {
+  box-sizing: border-box;
+}
+.id-send-dialog [hidden] {
+  display: none !important;
+}
+.id-send-dialog h2,
+.id-send-dialog h3,
+.id-send-dialog p {
+  margin: 0;
+}
+
+dialog.id-send-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(600px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  height: max-content;
+  max-height: min(92dvh, 820px);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line, #e3e6ec);
+  border-radius: 14px;
+  background: var(--panel, #fff);
+  color: var(--ink, #191f2b);
+  font: 400 13px/1.5 var(--id-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif);
+  box-shadow: var(--dash-shadow, 0 20px 60px rgba(5, 15, 35, 0.22));
+  overflow: hidden;
+}
+dialog.id-send-dialog:not([open]) {
+  display: none;
+}
+dialog.id-send-dialog::backdrop {
+  background: var(--backdrop, rgba(12, 22, 32, 0.3));
+  backdrop-filter: blur(2px);
+}
+
+/* Header */
+.id-send-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 16px 13px;
+  border-bottom: 1px solid var(--softline, var(--line));
+  min-width: 0;
+}
+.id-send-head-icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  color: var(--accent);
+}
+.id-send-head-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.id-send-title {
+  font-size: 15.5px !important;
+  font-weight: 650 !important;
+  line-height: 1.3;
+  color: var(--ink) !important;
+}
+.id-send-subtitle {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--soft);
+  line-height: 1.4;
+}
+
+/* Body scroll area */
+.id-send-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+}
+.id-send-section {
+  padding: 12px 16px;
+  min-width: 0;
+}
+.id-send-target-section {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.id-send-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+.id-send-section-title {
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  color: var(--ink) !important;
+  white-space: nowrap;
+}
+.id-send-section-hint {
+  font-size: 11.5px;
+  color: var(--soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.id-send-source-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.id-send-count {
+  font-size: 11.5px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.id-send-source-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+/* Buttons */
+.id-send-dialog button.id-send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 31px;
+  min-width: 0;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 500 12.5px/1.3 var(--id-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  letter-spacing: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.id-send-dialog button.id-send-btn:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: color-mix(in srgb, var(--soft) 35%, var(--line));
+}
+.id-send-dialog button.id-send-btn.is-small {
+  min-height: 28px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+.id-send-dialog button.id-send-btn.is-tiny {
+  min-height: 25px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  border-radius: 6px;
+}
+.id-send-dialog button.id-send-btn.is-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--soft);
+}
+.id-send-dialog button.id-send-btn.is-ghost:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+}
+.id-send-dialog button.id-send-btn.is-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  min-height: 32px;
+  padding-inline: 16px;
+}
+.id-send-dialog button.id-send-btn.is-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  border-color: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+/* Dark theme: accent is light blue and on-accent dark, keep hover slightly deeper blue */
+:root[data-theme='dark'] .id-send-dialog button.id-send-btn.is-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, #000);
+}
+.id-send-dialog button.id-send-btn.is-tiny.is-picked {
+  background: var(--tint, color-mix(in srgb, var(--accent) 11%, var(--panel)));
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.id-send-dialog button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.id-send-dialog button.id-send-icon-btn {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--soft);
+  cursor: pointer;
+}
+.id-send-dialog button.id-send-icon-btn:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+}
+.id-send-dialog button.id-send-icon-btn.is-compact {
+  width: 24px;
+  height: 24px;
+}
+
+/* Device row & directory picker */
+.id-send-device-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+.id-send-field-label {
+  flex: none;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+/* Quick places (inbox shortcuts / pins) */
+.id-send-quick {
+  margin-bottom: 9px;
+  padding: 6px 8px 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--rail);
+  min-width: 0;
+}
+.id-send-quick-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+  margin-bottom: 4px;
+}
+.id-send-quick-label-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--soft);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.id-send-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.id-send-dialog button.id-send-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  max-width: 100%;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 500 12px/1.35 var(--id-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  letter-spacing: normal;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+}
+.id-send-dialog button.id-send-quick-chip:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.id-send-dialog button.id-send-quick-chip > svg {
+  flex: none;
+  color: var(--accent);
+}
+.id-send-dialog button.id-send-quick-chip.is-offline > svg {
+  color: var(--soft);
+}
+.id-send-dialog button.id-send-quick-chip.is-active {
+  background: var(--tint, color-mix(in srgb, var(--accent) 11%, var(--panel)));
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  color: var(--accent);
+}
+.id-send-quick-status {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.id-send-quick-status.is-error {
+  color: var(--bad);
+}
+dialog.id-send-dialog.is-pick-only .id-send-dir-list {
+  max-height: 240px;
+}
+dialog.id-send-dialog.is-pick-only .id-send-route-text {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.id-send-device-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 360px;
+  height: 30px;
+  padding: 0 26px 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.id-send-crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px 6px;
+  margin-bottom: 7px;
+  border-radius: 6px;
+  background: var(--rail);
+  color: var(--soft);
+}
+.id-send-dialog button.id-send-crumb {
+  min-height: 23px;
+  max-width: 150px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--soft);
+  font-size: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.id-send-dialog button.id-send-crumb:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+}
+.id-send-dialog button.id-send-crumb.is-current {
+  color: var(--ink);
+  font-weight: 600;
+}
+.id-send-offline-pill {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--warn);
+  padding: 0 5px;
+}
+
+.id-send-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.id-send-banner.is-warn {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 8%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--warn) 25%, var(--line));
+}
+.id-send-banner > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.id-send-dir-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.id-send-dir-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 35px;
+  padding: 4px 8px 4px 10px;
+  border-bottom: 1px solid var(--softline, var(--line));
+  background: var(--rail);
+}
+.id-send-dir-status-text {
+  font-size: 11.5px;
+  color: var(--soft);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.id-send-dir-list {
+  max-height: 168px;
+  min-height: 76px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.id-send-dir-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 3px 8px 3px 6px;
+  border-bottom: 1px solid var(--softline, var(--line));
+  min-width: 0;
+}
+.id-send-dir-row:last-child {
+  border-bottom: 0;
+}
+.id-send-dir-row:hover {
+  background: var(--hover);
+}
+.id-send-dir-row.is-picked {
+  background: var(--tint, color-mix(in srgb, var(--accent) 10%, var(--panel)));
+}
+.id-send-dialog button.id-send-dir-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 26px;
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.id-send-dialog button.id-send-dir-main > svg {
+  color: var(--accent);
+  flex: none;
+}
+.id-send-dir-row.is-offline .id-send-dir-main > svg {
+  color: var(--soft);
+}
+.id-send-dialog button.id-send-dir-main:hover:not(:disabled) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent);
+}
+.id-send-dir-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.id-send-dir-meta {
+  font-size: 11px;
+  color: var(--soft);
+  flex: none;
+}
+.id-send-dir-side {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--soft);
+}
+.id-send-ro-tag {
+  font-size: 11px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+.id-send-dir-state {
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--soft);
+}
+.id-send-dir-error-text {
+  color: var(--bad);
+  overflow-wrap: anywhere;
+}
+.id-send-partial-note {
+  padding: 5px 10px;
+  font-size: 11px;
+  color: var(--warn);
+  border-top: 1px solid var(--line);
+  background: var(--rail);
+}
+.id-send-dir-skeleton {
+  height: 34px;
+  border-bottom: 1px solid var(--softline, var(--line));
+  background: linear-gradient(90deg, var(--rail), var(--hover), var(--rail));
+  background-size: 200% 100%;
+}
+.id-send-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 5px 8px;
+  border-top: 1px solid var(--line);
+  background: var(--rail);
+}
+.id-send-pager-info {
+  margin-right: auto;
+  font-size: 11px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.id-send-picked-target {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  min-height: 28px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--soft);
+  background: var(--rail);
+  min-width: 0;
+}
+.id-send-picked-target > svg {
+  flex: none;
+}
+.id-send-picked-target.has-target {
+  color: var(--ink);
+  font-weight: 550;
+  background: var(--tint, color-mix(in srgb, var(--accent) 10%, var(--panel)));
+}
+.id-send-picked-target.has-target > svg {
+  color: var(--accent);
+}
+.id-send-picked-target-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.id-send-offline-tag {
+  margin-left: auto;
+  flex: none;
+  font-size: 11px;
+  color: var(--warn);
+  font-weight: 400;
+}
+
+/* Source section */
+.id-send-drop {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  border: 1px dashed color-mix(in srgb, var(--soft) 36%, var(--line));
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--soft);
+  font-size: 12px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.id-send-drop > svg {
+  color: var(--accent);
+  flex: none;
+}
+.id-send-drop-text {
+  color: var(--ink);
+  font-weight: 500;
+}
+.id-send-drop-sub {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--soft);
+}
+.id-send-drop.is-dragover,
+dialog.id-send-dialog.is-file-over .id-send-drop {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--tint, color-mix(in srgb, var(--accent) 10%, var(--panel)));
+}
+
+.id-send-remote-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  color: var(--soft);
+}
+.id-send-remote-hint > svg {
+  color: var(--good);
+  flex: none;
+}
+
+.id-send-files {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  max-height: 176px;
+  min-height: 54px;
+  overflow-y: auto;
+}
+.id-send-file-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--softline, var(--line));
+  min-width: 0;
+}
+.id-send-file-row:last-child {
+  border-bottom: 0;
+}
+.id-send-file-row:hover {
+  background: var(--hover);
+}
+.id-send-file-row > svg {
+  flex: none;
+  color: var(--soft);
+}
+.id-send-file-row.is-dir > svg {
+  color: var(--accent);
+}
+.id-send-file-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.id-send-file-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.id-send-file-sub {
+  font-size: 11px;
+  color: var(--soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.id-send-file-size {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.id-send-files-empty {
+  padding: 16px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--soft);
+}
+.id-send-skip-note {
+  margin-top: 7px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--warn);
+  overflow-wrap: anywhere;
+}
+
+.id-send-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 16px 12px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--bad) 9%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--bad) 30%, var(--line));
+  color: var(--bad);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.id-send-error > svg {
+  flex: none;
+  margin-top: 2px;
+}
+.id-send-error > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Footer */
+.id-send-foot {
+  flex: none;
+  border-top: 1px solid var(--line);
+  background: var(--rail);
+}
+.id-send-policy {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 16px 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+.id-send-policy > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+.id-send-foot-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px 12px;
+  min-width: 0;
+}
+.id-send-route-text {
+  font-size: 11.5px;
+  color: var(--soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.id-send-foot-btns {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Narrow screens down to 320px */
+@media (max-width: 520px) {
+  dialog.id-send-dialog {
+    width: calc(100vw - 12px);
+    max-width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+    border-radius: 11px;
+  }
+  .id-send-head {
+    padding: 11px 11px 10px;
+    gap: 8px;
+  }
+  .id-send-subtitle {
+    font-size: 11.5px;
+  }
+  .id-send-section {
+    padding: 10px 11px;
+  }
+  .id-send-section-bar {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .id-send-section-hint {
+    display: none;
+  }
+  .id-send-source-actions {
+    flex-wrap: wrap;
+  }
+  .id-send-field-label {
+    display: none;
+  }
+  .id-send-device-select {
+    max-width: none;
+    min-width: 0;
+  }
+  .id-send-drop-sub {
+    display: none;
+  }
+  .id-send-crumb {
+    max-width: 96px !important;
+  }
+  .id-send-quick {
+    padding: 5px 7px 6px;
+  }
+  .id-send-dialog button.id-send-quick-chip {
+    max-width: 100%;
+  }
+  .id-send-dialog button.id-send-quick-chip > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .id-send-dir-status-text {
+    max-width: 52%;
+  }
+  .id-send-policy {
+    padding-inline: 11px;
+  }
+  .id-send-foot-main {
+    padding: 7px 11px 10px;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .id-send-route-text {
+    flex: 1 1 100%;
+  }
+  .id-send-foot-btns {
+    margin-left: auto;
+  }
+  .id-send-error {
+    margin: 0 11px 10px;
+  }
+}

@@ -1,0 +1,44 @@
+[package]
+name = "islet-desktop"
+version = "1.5.0"
+authors = ["IsletDrive contributors"]
+description = "Folio 书匣 · 设备文件与磁盘共享"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+build = "build.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.5.3", features = [] }
+
+[dependencies]
+tauri = { version = "~2.11.5", features = ["tray-icon"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "~2.7.1"
+serde = {version="1",features=["derive"]}
+serde_json = "1"
+getrandom = "=0.3.4"
+hmac = "=0.12.1"
+sha2 = "=0.10.9"
+windows-registry = "0.6.1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.191"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.61.3"
+features = ["Foundation", "UI_Notifications", "Data_Xml", "Data_Xml_Dom"]
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "=0.61.2"
+features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_Com"]
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+without-winfsp = []
+
+[profile.release]
+opt-level = 1
+codegen-units = 16
+strip = "debuginfo"

@@ -1,0 +1,88 @@
+/* Compact shared navigation. All button styles stay local to these two roots. */
+.folio-quick, dialog.folio-config {
+  width: 100%; min-width: 0; color: var(--ink); font: 13px/1.45 var(--id-font);
+  -webkit-app-region: no-drag; box-sizing: border-box;
+}
+.folio-quick *, .folio-config * { box-sizing: border-box; }
+.folio-quick .folio-qr, .folio-config .fq-row, .folio-config .fq-inbox {
+  display: flex; align-items: center; gap: 8px; min-width: 0; width: 100%;
+}
+.folio-quick .folio-qr { gap: 2px; }
+.folio-quick .folio-qr-title {
+  color: var(--soft); font-size: 12px; font-weight: 500;
+  margin: 8px 0 2px; padding: 6px 0 0 12px; border-top: 1px solid var(--line); justify-content: space-between;
+}
+.folio-quick .folio-pin-list { display: grid; gap: 1px; max-height: 165px; overflow-y: auto; scrollbar-width: thin; }
+.folio-quick .folio-qr button, dialog.folio-config button {
+  display: flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 10px;
+  min-width: 0; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 7px; box-shadow: none;
+  color: var(--ink); background: transparent; cursor: pointer; font: 500 13px/1.4 var(--id-font); text-align: left;
+}
+.folio-quick .folio-qr button:disabled, .folio-config button:disabled { opacity: .52; cursor: default; }
+.folio-quick .folio-qr button:enabled:hover, dialog.folio-config button:enabled:hover { background-color: var(--hover); color: var(--accent); }
+.folio-quick .folio-qr button.folio-clipboard, .folio-quick .folio-qr button.folio-pin {
+  flex: 1 1 auto; height: 35px; justify-content: flex-start; padding: 0 2px 0 12px; overflow: hidden;
+}
+.folio-quick .folio-qr button.folio-pin { font-size: 12.5px; font-weight: 400; height: 31px; }
+.folio-quick .folio-qr svg, .folio-config svg { color: var(--soft); width: 17px; height: 17px; flex: none; padding: 0; margin: 0; }
+.folio-quick .folio-qr button:hover svg { color: currentColor; }
+.folio-quick .folio-cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 0 1 auto; min-width: 0; display:block; }
+.folio-quick .folio-qr button.folio-sq, dialog.folio-config button.folio-sq { width: 28px; height: 28px; color: var(--soft); }
+.folio-quick .folio-qr button.folio-pin-remove { opacity: 0; transition: opacity .12s; }
+.folio-quick .folio-pin-remove svg { width: 14px; height: 14px; }
+.folio-quick .folio-pin-row:hover button.folio-pin-remove, .folio-quick .folio-pin-row:focus-within button.folio-pin-remove { opacity: 1; }
+@media (hover:none) { .folio-quick .folio-qr button.folio-pin-remove { opacity: 1; } }
+.folio-pin-off { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--soft);flex:none; }
+dialog.folio-config {
+  position: fixed; inset: 0; width: min(468px, calc(100vw - 24px)); max-width: none;
+  height: fit-content; max-height: calc(100dvh - 32px); margin: auto; padding: 0;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--dash-shadow); overflow: auto;
+}
+dialog.folio-config:not([open]) { display: none; }
+dialog.folio-config[open] { display: block; }
+dialog.folio-config::backdrop { background-color: var(--backdrop); }
+dialog.folio-config header.fq-row { padding: 15px 18px 15px 22px; border-bottom: 1px solid var(--line); }
+.folio-config .fq-body { padding: 17px 22px 20px; }
+dialog.folio-config h2, dialog.folio-config h3, dialog.folio-config p { margin: 0; padding: 0; font: inherit; color: inherit; }
+dialog.folio-config h2 { font-size: 16px; font-weight: 650; }
+dialog.folio-config h3 { font-size: 14px; font-weight: 600; }
+.folio-config .fq-row .fq-grow, .folio-config .fq-inbox .fq-grow { min-width:0; flex: 1 1 auto; }
+.folio-config small, .folio-config p.fq-policy, .folio-config p.fq-empty { display: block; font-size: 12px; color: var(--soft); line-height: 1.65; }
+.folio-config p.fq-policy { margin: 8px 0 13px; }
+.folio-config p.fq-empty { text-align:center; padding: 15px 6px; }
+.folio-config .fq-box { background: var(--rail); border-radius: 10px; max-height: 31vh; overflow: auto; }
+.folio-config .fq-inbox { padding: 10px 12px; gap: 9px; }
+.folio-config .fq-inbox+.fq-inbox { border-top:1px solid var(--line); }
+.folio-config .fq-inbox .fq-grow > * { display:block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.folio-config .fq-ok, .folio-config .fq-quiet { color: var(--good); font-size: 12px; }
+.folio-config .fq-quiet { color: var(--soft); }
+dialog.folio-config button.fq-remove { color:var(--soft); font-size:12px; padding: 5px; }
+dialog.folio-config button.fq-choose { font-size: 12px; gap: 3px; padding: 7px 10px; color:var(--accent); background:var(--selected); }
+dialog.folio-config .fq-choose svg { color:currentColor; width:14px; height:14px; }
+.folio-config .fq-alerts { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); gap: 10px; }
+.folio-config .fq-alerts small { margin-top: 4px; }
+dialog.folio-config button.fq-switch { width: 36px; height: 21px; border-radius: 14px; background: var(--soft); justify-content: flex-start; padding: 3px; }
+dialog.folio-config button.fq-switch:enabled:hover { background: var(--soft); filter: brightness(1.1); }
+dialog.folio-config button.fq-switch::before { display: block; content: ''; width:15px; height:15px; border-radius:50%; background: white; box-shadow: 0 1px 2px #0002; }
+dialog.folio-config button.fq-switch[aria-checked=true] { justify-content:flex-end; background: var(--good); }
+.folio-config footer.fq-row { padding: 12px 22px; background:var(--rail); border-top: 1px solid var(--line); }
+@media (max-width:380px) {
+  .folio-config .fq-body, dialog.folio-config header.fq-row,.folio-config footer.fq-row { padding-inline:14px; }
+  .folio-config .fq-inbox { padding: 9px; gap:6px; }
+}
+
+.folio-reminder {
+  position: fixed; bottom: 24px; right: 18px; z-index: 500; max-width: calc(100vw - 36px);
+  display: flex; align-items: center; gap: 3px; padding: 5px; border-radius: 12px;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+  box-shadow: var(--dash-shadow); -webkit-app-region: no-drag;
+}
+.folio-reminder button.fq-visit, .folio-reminder button.fq-close {
+  display: flex; align-items: center; gap: 8px; border: 0; border-radius: 7px;
+  padding: 9px; height: auto; background: transparent; color: inherit;
+  cursor: pointer; font: 500 13px/1.5 var(--id-font); text-align: left; box-shadow: none;
+}
+.folio-reminder button.fq-visit:hover, .folio-reminder button.fq-close:hover { background: var(--hover); }
+.folio-reminder svg { width: 17px; height: 17px; flex: none; color: var(--accent); }
+.folio-reminder .fq-close svg { color: var(--soft); }

@@ -1,0 +1,623 @@
+/* Native desktop adjustments for the shared file workspace. */
+:root[data-theme] {
+  --canvas: var(--paper);
+  --text: var(--ink);
+  --sub: var(--soft);
+  --faint: var(--soft);
+  --active: var(--selected);
+  --primary: var(--accent);
+  --control: var(--hover);
+  --green: var(--good);
+  --danger: var(--bad);
+  --warning: var(--warn);
+  --art: var(--tint);
+  --tone: var(--tint);
+  --padding: clamp(21px, 2.75vw, 50px);
+  font-family: var(--id-font);
+}
+.sidebar .nav-pages button {
+  font-size: 13.5px;
+}
+.shell {
+  grid-template-columns: clamp(184px, 18vw, 219px) minmax(0, 1fr);
+}
+.sidebar {
+  padding: 0 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.nav-pages {
+  flex: none;
+}
+.quick-sidebar-host {
+  flex: none;
+  margin-top: 10px;
+  min-width: 0;
+}
+.quick-sidebar-host:empty {
+  display: none;
+}
+/* Keep quick roots aligned with the native Mac sidebar buttons. */
+.sidebar .quick-sidebar-host .folio-quick {
+  padding: 0 2px;
+}
+.sidebar .quick-sidebar-host .folio-qr button {
+  box-shadow: none;
+  border: 0;
+}
+.sidebar .quick-sidebar-host .folio-qr button.folio-clipboard,
+.sidebar .quick-sidebar-host .folio-qr button.folio-pin {
+  width: auto;
+  margin: 0;
+  padding-left: 10px;
+  padding-right: 4px;
+}
+.sidebar .quick-sidebar-host .folio-qr button.folio-sq {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+.sidebar .quick-sidebar-host .folio-qr-title {
+  padding-left: 10px;
+  margin-top: 8px;
+}
+dialog.folio-config {
+  box-shadow: var(--dash-shadow);
+}
+.sidebar .device-nav {
+  min-height: 82px;
+  scrollbar-width: thin;
+}
+.library-host {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  background: var(--paper);
+}
+/* macOS already has persistent, keyboard-accessible navigation for these four tabs. */
+.library-host .id-lib .id-lib-rail {
+  display: none;
+}
+.library-host .id-lib.id-lib {
+  min-height: 0;
+}
+.library-host .id-lib .id-lib-subtitle {
+  overflow-wrap: anywhere;
+}
+/* With one sidebar there is room to identify duplicate filenames by device. */
+@container (min-width: 480px) and (max-width: 680px) {
+  .library-host .id-lib .id-lib-list-head,
+  .library-host .id-lib .id-lib-row {
+    grid-template-columns: 26px minmax(0, 1fr) minmax(104px, 25%) 92px;
+  }
+  .library-host .id-lib .id-lib-cell-dev,
+  .library-host .id-lib .id-lib-head-dev {
+    display: flex;
+  }
+  .library-host .id-lib .id-lib-head-actions {
+    flex: 0 1 auto;
+    justify-content: flex-end;
+  }
+  .library-host .id-lib .id-lib-search {
+    flex: 1 1 170px;
+  }
+  .library-host .id-lib .id-lib-filter {
+    flex: 0 1 32%;
+  }
+  .library-host .id-lib .id-lib-type-select {
+    flex: 0 0 auto;
+  }
+}
+.brand {
+  padding: 0 10px 24px;
+  gap: 7px;
+}
+.brand b {
+  font-size: 19px;
+  font-weight: 680;
+  line-height: 1;
+}
+.brand span {
+  font-size: 12px;
+}
+.sidebar button[aria-current] {
+  background: var(--selected);
+}
+.sidebar button[aria-current] > span {
+  font-weight: 600;
+}
+.sidebar button {
+  min-height: 37px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.sidebar .device-nav button {
+  min-height: 34px;
+}
+.sidebar .themes {
+  display: flex;
+  flex: none;
+  margin: 5px 0 10px;
+}
+.sidebar button.id-switch {
+  min-height: 34px;
+  margin: 0;
+  justify-content: flex-start;
+  padding-left: 13px;
+  width: 100%;
+  gap: 11px;
+}
+.sidebar .dot.online,
+.sidebar .device-nav .dot {
+  background: #16ad7f;
+}
+.side-tail .mac-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.this-mac .mac-mark > svg {
+  width: 20px;
+  height: 20px;
+  color: var(--soft);
+}
+.side-tail .this-mac {
+  gap: 11px;
+}
+.toolbar {
+  height: 56px;
+  border-color: var(--line);
+  gap: 11px;
+}
+.toolbar .search {
+  border-radius: 8px;
+}
+.toolbar .history {
+  gap: 2px;
+}
+.toolbar .crumbs button {
+  font-size: 13px;
+}
+.status-bar {
+  height: 34px;
+  border-color: var(--line);
+}
+.status-bar,
+.note,
+.chip,
+.heading .count {
+  color: var(--soft);
+}
+.toolbar .search input {
+  font-size: 12px;
+}
+.toolbar .send-files-btn {
+  flex: none;
+  height: 31px;
+  padding: 0 11px;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  box-shadow: none;
+  border-radius: 8px;
+}
+.toolbar .send-files-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.toolbar .send-files-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 14%, var(--paper));
+}
+.toolbar .pin-place-btn[aria-pressed='true'] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+}
+.toolbar .global-submit {
+  font-size: 12px;
+  padding: 0;
+  flex: none;
+}
+.header,
+.heading {
+  letter-spacing: normal;
+}
+.action-bar {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  border-color: transparent;
+}
+button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 90%, var(--ink));
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+.id-harbor .id-device > .id-glyph {
+  margin: 0;
+}
+svg.id-glyph {
+  width: 17px;
+  height: 17px;
+}
+.id-harbor .id-place > .id-glyph {
+  width: 14px;
+  height: 14px;
+}
+.id-harbor .id-detail svg.id-blueprint,
+.id-harbor .id-device svg.id-blueprint {
+  width: 100%;
+}
+.id-harbor .id-device .id-meter {
+  width: 100%;
+  height: 100%;
+}
+.id-harbor .id-device .id-meter path {
+  stroke-width: 2.65;
+}
+.id-harbor button:hover:not(:disabled) {
+  border-color: transparent;
+}
+.id-harbor .id-device:hover:not(:disabled),
+.id-harbor .id-place:hover:not(:disabled) {
+  background: var(--hover);
+}
+.id-harbor .id-open:hover:not(:disabled) {
+  color: var(--on-accent);
+  background: color-mix(in srgb, var(--accent) 90%, var(--ink));
+}
+.pair-box,
+.sheet {
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+}
+.pair-box:not(.paired) {
+  background: var(--panel);
+}
+.paired .mac-mark {
+  background: var(--tint);
+}
+.settings,
+.scroll:has(.drives) {
+  width: 100%;
+  max-width: 1220px;
+  margin: auto;
+}
+.settings {
+  max-width: 910px;
+  padding-top: 32px;
+}
+.heading.locations {
+  margin-block: 24px 14px;
+}
+.setting,
+.drive-row {
+  padding: 17px 20px;
+}
+.setting p {
+  font-size: 13px;
+}
+.drive-row .hardware {
+  width: 34px;
+  height: 34px;
+}
+.drive-row .track i {
+  background: var(--accent);
+}
+.drive-row.selected {
+  background: color-mix(in srgb, var(--selected) 24%, transparent);
+}
+.drive-row:first-child {
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+}
+.drive-row:last-child {
+  border-bottom-left-radius: 11px;
+  border-bottom-right-radius: 11px;
+}
+.drive-row .check input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.drive-row .check input:checked + span svg {
+  color: var(--on-accent);
+}
+.check input:checked + span:after {
+  border-color: var(--on-accent);
+}
+.setting .view-switch button {
+  padding: 6px 10px;
+}
+.setting .view-switch [aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--panel);
+}
+.settings .sheet .switch[aria-checked='true'] {
+  background: var(--accent);
+}
+.about .identity {
+  padding: 6px 4px;
+}
+.file-grid .file-row,
+.file-row.title,
+.search {
+  background: var(--rail);
+}
+.file-row .file-label {
+  border-radius: 6px;
+}
+.file-row .file-label:hover:not(:disabled) {
+  color: var(--accent);
+}
+.file-selection {
+  flex: none;
+  border-top: 1px solid var(--line);
+  padding: 10px var(--padding);
+  font-size: 13px;
+  background: var(--rail);
+}
+main:has(.page:not([hidden]) .file-selection) > .toast {
+  bottom: auto;
+  top: 64px;
+}
+.file-selection .line {
+  justify-content: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.file-selection small {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.file-selection .save-selection {
+  margin-left: auto;
+}
+.file-check {
+  height: 15px;
+  width: 15px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.file-grid .file-check {
+  position: absolute;
+  left: 12px;
+  top: 11px;
+}
+.grid-select {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--soft);
+  margin-left: auto;
+  cursor: pointer;
+}
+.heading .grid-select + .view-switch {
+  margin-left: 0;
+}
+.file-row .row-actions {
+  display: flex;
+  align-items: center;
+}
+.file-row .star[aria-pressed='true'] {
+  color: var(--warn);
+}
+.file-row .star[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.page .file-row.chosen,
+.page .file-row.located,
+.page .file-row.chosen:not(.title):hover {
+  background: var(--selected);
+}
+.file-row.located {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.file-row .file-label .hardware {
+  width: 29px;
+  height: 27px;
+}
+.file-grid .file-row .file-label .hardware {
+  width: 56px;
+  height: 53px;
+}
+.file-row .title,
+.file-list .title {
+  background: var(--rail);
+}
+.view-switch button[aria-pressed='true'] {
+  background: var(--panel);
+  color: var(--accent);
+}
+.dialog-inner {
+  background: var(--panel);
+}
+dialog::backdrop {
+  background: var(--backdrop);
+}
+@media (max-width: 960px) {
+  :root[data-theme] {
+    --padding: 21px;
+  }
+  .shell {
+    grid-template-columns: 166px minmax(0, 1fr);
+  }
+  .brand span {
+    display: none;
+  }
+  .setting .view-switch button {
+    padding: 7px;
+  }
+  .setting .view-switch button svg {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .toolbar .send-files-btn span {
+    display: none;
+  }
+  .toolbar .send-files-btn {
+    width: 31px;
+    padding: 0;
+    justify-content: center;
+  }
+  .sidebar .themes {
+    margin: 1px 0 6px;
+  }
+  .setting,
+  .drive-row {
+    padding: 14px;
+  }
+  .toolbar {
+    gap: 6px;
+  }
+  .file-selection button:not(.icon) {
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 620px) {
+  .shell {
+    grid-template-columns: 142px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 0 6px;
+  }
+  :root[data-theme] {
+    --padding: 12px;
+  }
+  .file-list .file-row {
+    grid-template-columns: 18px minmax(0, 1fr) 62px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .file-list .file-row > :nth-child(4) {
+    display: none;
+  }
+  .toolbar .crumbs span {
+    display: none;
+  }
+  .toolbar .search {
+    min-width: 112px;
+    flex: 1;
+  }
+  .file-selection .line {
+    gap: 4px;
+  }
+  .file-selection button:not(.icon) svg {
+    display: none;
+  }
+  .file-selection button:not(.icon) {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+}
+/* Leave room for the online devices and footer at the default 750px. */
+@media (max-height: 884px) {
+  .sidebar .brand { padding-bottom: clamp(10px, 1.85vh, 16px); }
+  .sidebar .nav-pages button { min-height: clamp(30px, calc(8vh - 26px), 37px); margin: 1px 0; }
+  .sidebar .quick-sidebar-host { margin-top: 4px; }
+  .sidebar .quick-sidebar-host .folio-quick .folio-pin-list { max-height: 127px; }
+  .sidebar .device-nav {
+    margin-top: 10px;
+    padding-top: 10px;
+    min-height: 66px;
+  }
+  .sidebar .device-nav button { min-height: 30px; margin: 0; }
+  .sidebar .themes { margin: 2px 0 6px; }
+  .sidebar .side-tail { padding: 6px 0; }
+  .sidebar .side-space { min-height: 4px; }
+}
+@media (max-height: 694px) {
+  .sidebar .drag { height: 32px; }
+  .sidebar .nav-pages button { min-height: 30px; margin: 0; }
+  .sidebar .quick-sidebar-host .folio-quick .folio-pin-list { max-height: 95px; }
+  .sidebar .quick-sidebar-host .folio-qr-title { margin-top: 4px; padding-top: 2px; }
+  .sidebar .device-nav { margin-top: 6px; padding-top: 6px; min-height: 58px; }
+  .sidebar .device-nav button { min-height: 28px; }
+  .sidebar .this-mac { padding-block: 3px; }
+  .sidebar .themes { margin: 2px 0; }
+}
+@media (max-height: 590px) {
+  .heading.locations {
+    margin-block: 18px 12px;
+  }
+  .toolbar {
+    height: 49px;
+  }
+}
+@media (max-height: 530px) {
+  .sidebar .brand {
+    padding-bottom: 7px;
+  }
+  .sidebar .nav-pages button,
+  .sidebar .device-nav button {
+    min-height: 29px;
+    margin: 0;
+  }
+  .sidebar .quick-sidebar-host .folio-quick .folio-pin-list {
+    max-height: 63px;
+  }
+  .sidebar .device-nav {
+    margin-top: 5px;
+    padding-top: 6px;
+  }
+  .sidebar .side-label {
+    margin-bottom: 4px;
+  }
+  .sidebar .side-space {
+    min-height: 4px;
+  }
+  .side-tail .this-mac {
+    padding-block: 4px;
+  }
+}
+
+[data-theme='dark'] .file-list .file-row.title,
+[data-theme='dark'] .file-grid .file-row {
+  background: var(--panel);
+}
+[data-theme='dark'] button.primary,
+[data-theme='dark'] .id-harbor .id-open {
+  background: #386fdc;
+  color: #fff;
+}
+[data-theme='dark'] button.primary:hover:not(:disabled),
+[data-theme='dark'] .id-harbor .id-open:hover:not(:disabled) {
+  background: #477eea;
+  color: #fff;
+}
+[data-theme='dark'] .id-modes .id-mode[aria-pressed='true'] {
+  background: var(--selected);
+  color: var(--accent);
+}
+[data-theme='dark'] .drive-row.selected {
+  background: var(--tint);
+}
+[data-theme='dark'] .drive-row .check input:checked + span {
+  color: #0f244a;
+}
+[data-theme='dark'] .sheet {
+  border-color: var(--line);
+}
+[data-theme='dark'] .id-harbor .id-place-used span:last-child,
+[data-theme='dark'] .id-harbor .id-space {
+  color: #b0bbce;
+}

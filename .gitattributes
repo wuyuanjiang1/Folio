@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.cmd text eol=crlf
+*.nsi text eol=crlf
+center/tools/preview.ps1 text eol=crlf

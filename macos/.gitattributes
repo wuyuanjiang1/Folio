@@ -1,0 +1,6 @@
+# Preserve the upstream license and the original dependency notices verbatim.
+desktop/LICENSE -text whitespace=cr-at-eol
+许可/*.txt -text -whitespace
+*.icns binary
+link/LICENSE -text whitespace=cr-at-eol
+许可/Link-LICENSE -text whitespace=cr-at-eol

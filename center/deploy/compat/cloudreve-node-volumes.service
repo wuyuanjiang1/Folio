@@ -1,0 +1,40 @@
+[Unit]
+Description=Cloudreve allowlisted volume adapter
+Requires=cloudreve-node-volumes.socket
+After=cloudreve-node-volumes.socket
+
+[Service]
+User=storage-user
+ExecStart=/opt/cloudreve-link-agent/link-volumes /etc/cloudreve-node-volumes.json
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindPaths=/home/storage-user
+ReadWritePaths=/home/storage-user /srv /media /mnt
+InaccessiblePaths=-/var/lib/private -/run/docker.sock -/run/containerd -/run/dbus -/var/lib/docker
+PrivateDevices=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectKernelTunables=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=~@mount @reboot @swap @raw-io @privileged
+SystemCallErrorNumber=EPERM
+UMask=0077
+CapabilityBoundingSet=
+LimitNOFILE=1024
+TasksMax=96
+MemoryMax=384M
+Restart=on-failure
+RestartSec=5

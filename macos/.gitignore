@@ -1,0 +1,11 @@
+desktop/ui/node_modules/
+desktop/ui/dist/
+desktop/target/
+desktop/src-tauri/gen/
+desktop/storage/
+交付/
+*.log
+__pycache__/
+.DS_Store
+/components.sha256
+*.tsbuildinfo

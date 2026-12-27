@@ -1,0 +1,24 @@
+[Unit]
+Description=Cloudreve local volume adapter
+Requires=cloudreve-nas-local.socket
+After=cloudreve-nas-local.socket
+
+[Service]
+User=nas-user
+ExecStart=/opt/cloudreve-link/nas-local /etc/cloudreve-nas-local.json
+ProtectSystem=strict
+ReadWritePaths=-/srv/nas/data
+ProtectHome=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+UMask=0077
+Restart=on-failure

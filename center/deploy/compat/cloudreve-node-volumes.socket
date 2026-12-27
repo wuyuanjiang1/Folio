@@ -1,0 +1,12 @@
+[Unit]
+Description=Local socket for Cloudreve managed disk access
+
+[Socket]
+ListenStream=/run/cloudreve-node-volumes.sock
+SocketUser=root
+SocketGroup=cloudreve-nodectl
+SocketMode=0660
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

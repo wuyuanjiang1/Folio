@@ -1,0 +1,37 @@
+# Local state created by preview runs or a development installation
+.islet-data/
+.islet-demo/
+.islet-node/
+IsletSamples/
+accounts.db*
+devices.json
+device.json
+.link.*
+.link-*
+.cloudreve-*
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.sqlite*
+*.bak
+*.log
+*.tmp
+
+# Compiled tools, local tests and build output
+/dist/
+/islet
+/nas-local
+/link-node
+/link-volumes
+*.test
+*.exe
+*.pdb
+__pycache__/
+*.pyc
+islet-test-*/
+islet-init-*/
+node_modules/
+.DS_Store
+Thumbs.db
