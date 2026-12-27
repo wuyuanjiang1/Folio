@@ -4,7 +4,7 @@
 
 ## 源文件
 
-- 四端投递界面以 `windows/ui/` 为主本。`send.js` 和 `send.css` 管理候选文件、拖放和目的地，`sender.js` 管理分块发送，`delivery.js` 管理会话与任务切换，`send-places.js` 保存最近确认的收件位置。传输中心的「本机发送」和「中心投递」区分交接前后的任务。操作说明见[电脑与 NAS 互传](DELIVERY.md)。
+- 四端投递界面以 `windows/ui/` 为主本。`send.js` 和 `send.css` 管理候选文件、拖放和目的地，`sender.js` 管理分块发送，`delivery.js` 管理会话与任务切换，`send-places.js` 保存最近确认的收件位置。传输中心的「本机发送」和「中心投递」区分交接前后的任务。操作说明见[跨设备文件传输](DELIVERY.md)。
 
 - `windows/ui/stylekit.{js,css}` 管理配色、共同图标、设备线稿与外观弹窗。`harbor.{js,css}` 管理桌面首页和设备详情。
 - `windows/ui/library.{js,css}` 是资料库组件的主本。`center/internal/httpui/web/browser-downloads.js` 是中心和 Linux 的网页下载实现。`tools/library-fixture.js` 为四端模拟数据，生产入口不加载它。

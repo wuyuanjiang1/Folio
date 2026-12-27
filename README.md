@@ -5,7 +5,7 @@
 <h1 align="center">Folio 书匣</h1>
 
 <p align="center">
-  <strong>自托管的跨设备文件管理器。一个窗口，浏览多台电脑和 NAS 的硬盘。</strong>
+  <strong>自托管的跨设备文件管理器。在一个窗口里浏览、搜索和收发多台电脑上的文件。</strong>
 </p>
 <p align="center">
   <a href="https://github.com/wuyuanjiang1/Folio/releases/latest">下载 Folio</a> ·
@@ -14,39 +14,41 @@
   <a href="docs/DAILY.md">使用指南</a>
 </p>
 
-**坐在 Mac 前，搜到 Windows 电脑里的照片，直接把整个文件夹发到 NAS。** 照片从 Windows 电脑传到 NAS，不占用 Mac 的下载空间。NAS 关机了，也可以先排队。
+**记得文件名，却忘了存在哪台电脑？** 打开 Folio，搜一次就能看到各台设备上的匹配结果。找到后，可以保存到手边的电脑，也可以把整个文件夹发往另一台设备。
 
-你可以把 Mac、Windows、Linux 和 NAS 上的磁盘或文件夹接入 Folio。**原文件留在各自的硬盘上**，目录结构照旧，无需提前把几 TB 的资料都同步到一处。
+你决定每台 Mac、Windows 电脑或 Linux 主机共享哪些目录。文件留在原来的位置，无需提前同步。
 
-## 只记得文件名，也能找到它在哪台设备
+## 一次搜索，找到分散在各处的文件
 
-在「全局搜索」里输入 `川西`，工作电脑上的相机原片、NAS 里的旅行短片、Mac 上的游记会一起列出来。每条结果都标明设备和目录。书房电脑即使关了机，也能从上次的索引查到那份备份放在哪块盘。
+在 Mac 上搜索 **川西**，工作电脑里的相机原片、客厅电脑里的旅行短片和本机的游记就会一起列出来。每条结果都标有设备和路径。书房电脑关了机，也能从上次的索引查到备份放在哪块盘。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/search-dark.png">
-  <img alt="在 Mac 上搜索川西，结果来自工作电脑、家庭 NAS、Mac、Linux 和离线的书房电脑。已选中工作电脑上的川西自驾原片文件夹。" src="docs/images/search-light.png">
+  <img alt="在 Mac 上搜索川西，勾选工作电脑上的川西自驾原片文件夹。搜索结果也包含离线的书房电脑。" src="docs/images/search-light.png">
 </picture>
 
-## 选好文件，再选它要去的地方
+## 从搜索结果直接发送
 
-勾选「川西自驾原片」，点 **发送到… → 家庭 NAS → 旅行照片**。确认后，Folio 会在来源和接收设备都在线时传输。支持直连的设备优先走加密局域网连接，直连失败可经你自己的中心转发。目标有同名文件或目录时会保留原件。
+要在 Mac 上修图，勾选工作电脑上的「川西自驾原片」，点 **发送到…**，选「MacBook Pro · 旅行照片」收件箱，再点「确认发送」。两台电脑都在线时，Folio 就会把这个文件夹复制到 Mac。遇到同名文件或目录，会保留原件并提示冲突。
 
-![在 Mac 上把工作电脑里的川西自驾原片发到家庭 NAS 的旅行照片收件箱](docs/images/send-to-nas.png)
+![把工作电脑上的川西自驾原片发到 MacBook Pro 的旅行照片收件箱](docs/images/send-to-mac.png)
 
-也可以从 **Finder 服务**或 **Windows 右键 → 发送到 → Folio** 直接发本机文件，无需先共享文件所在的目录。
+本机文件也可以直接从 **Finder 服务**或 **Windows 右键 → 发送到 → Folio** 发出，无需先共享文件所在的目录。设备在同一局域网且支持直连时，Folio 优先加密直传。直连失败时可由你自己的中心转发。
 
-| 你想做的事 | Folio 怎么处理 |
+### 对方电脑没开机，能先发吗？
+
+可以。从上次的目录索引中选好收件位置，任务会排队等待。什么时候可以关掉发送电脑，取决于你发的是什么。
+
+| 发送方式 | 什么时候会送达 |
 | --- | --- |
-| 从笔记本发照片，NAS 晚上才开机 | 如果中心在线，等本机文件上传完、任务显示「中心投递」，就可以合上笔记本。中心最多代存 7 天，NAS 上线后自动投递 |
-| 从 NAS 发给另一台电脑 | 发送已共享的文件时，中心记下来源和目的地。请保留原文件，等两台设备都在线再传 |
-| 只想把文件带到当前电脑 | 点「保存到本机」，可以保存到没有共享过的文件夹 |
-| 电脑暂时连不上中心 | 可向最近确认过的收件位置排队。看到「已保存在本机」后，可用同一配对或原登录会话恢复 |
+| 从本机选择文件上传 | 任务显示「中心投递」后就可以合上笔记本。中心最多代存 7 天，接收设备上线后自动投递 |
+| 在共享目录或搜索结果中选择文件 | 中心记下来源和目的地，等两台设备都在线再传。请保留原文件和共享权限 |
 
-[了解断线续传、离线期限与同名冲突](docs/DELIVERY.md)
+中心暂时连不上时，可向最近确认过的收件位置排队。任务显示「已保存在本机」后，可用同一配对或原登录会话恢复。[了解断线续传和离线排队](docs/DELIVERY.md)
 
 ## 哪些硬盘能看，哪些目录能写，都由你选
 
-![设备文件页列出家庭 NAS、Mac 和工作电脑的共享位置、容量与可用空间](docs/images/devices.png)
+![设备文件页列出客厅电脑、Mac 和工作电脑的共享位置、容量与可用空间](docs/images/devices.png)
 
 - **按设备浏览**。展开一台设备就能看它共享的磁盘、目录和剩余空间。常用文件夹可以固定在侧栏，Windows 还可把设备挂成资源管理器里的只读盘。
 - **只开放需要的范围**。例如把「影音库」设为只读，只允许向「旅行照片」收件箱写入。浏览和跨设备复制分开授权。
@@ -57,17 +59,17 @@
 
 ## 怎么搭起来
 
-准备一台常在线的 **Linux x86_64 主机**运行中心，可以是 NAS 本身。中心提供管理网页，维护设备权限、文件索引和传输队列。电脑装上客户端后既可以共享文件，也可以浏览和接收其他设备的文件。
+在一台常在线的 **Linux x86_64** 电脑上运行 Folio 中心。它提供管理网页，负责设备配对、权限、索引和传输队列。
 
-1. [启动管理中心](center/README.md)。初始化管理员账号，在中心主机打开 [管理网页](http://127.0.0.1:16212)，按指南设置可供设备连接的内网地址。
-2. [配对 Mac](macos/README.md) 或 [Windows 电脑](windows/README.md)。在中心生成配对码，在电脑上选一个文件夹共享。NAS 已经提供 SFTP 时，可直接添加指定目录。也可接入 [Linux 节点](center/NODE-WEB.md)。
+1. [启动管理中心](center/README.md)。初始化管理员账号，在中心主机打开[管理网页](http://127.0.0.1:16212)，按指南设置设备可访问的内网地址。
+2. **接入设备**。在中心生成配对码，连接 [Mac](macos/README.md)、[Windows 电脑](windows/README.md) 或 [Linux 节点](center/NODE-WEB.md)，选择要共享的文件夹。如果已有支持 SFTP 的 NAS，也可以接入。
 3. **试发一个小文件**。给发送端开启「客户端浏览」和「跨设备复制」，在接收端选一个可写目录作为[设备收件箱](docs/DAILY.md)。确认传输中心显示「已送达」。
 
 ## 下载 v1.5.0
 
 | 平台 | 下载 | 适用场景 |
 | --- | --- | --- |
-| Linux x86_64 | [管理中心与节点工具](https://github.com/wuyuanjiang1/Folio/releases/download/v1.5.0/Folio-1.5.0-Linux-x86_64.tar.gz) | 搭建中心、通过浏览器管理文件，或共享 Linux 与 NAS 上的目录 |
+| Linux x86_64 | [管理中心与节点工具](https://github.com/wuyuanjiang1/Folio/releases/download/v1.5.0/Folio-1.5.0-Linux-x86_64.tar.gz) | 搭建中心、通过浏览器管理文件，或共享 Linux 主机上的目录 |
 | macOS 13+，Apple 芯片 | [Folio.app](https://github.com/wuyuanjiang1/Folio/releases/download/v1.5.0/Folio-1.5.0-macOS-arm64.zip) | Dock、菜单栏、Finder 服务 |
 | Windows x64 | [普通版](https://github.com/wuyuanjiang1/Folio/releases/download/v1.5.0/Folio-Setup-1.5.0-x64-NoWinFsp.exe) | 在应用里浏览和传文件，无需盘符驱动 |
 | Windows x64 | [设备盘版](https://github.com/wuyuanjiang1/Folio/releases/download/v1.5.0/Folio-Setup-1.5.0-x64.exe) | 在资源管理器挂载只读盘，另需安装 WinFsp |
